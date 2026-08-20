@@ -1,3 +1,0 @@
-Checks: 'bugprone-*,performance-*,readability-*,clang-analyzer-*,modernize-*'
-WarningsAsErrors: ''
-HeaderFilterRegex: 'include/.*'
