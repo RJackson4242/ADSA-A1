@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: Configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-B",
+        "${workspaceFolder}/build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "group": "none",
+      "problemMatcher": [],
+      "detail": "Generates Ninja build files in build/ directory."
+    },
+    {
+      "label": "Ninja: Build",
+      "type": "shell",
+      "command": "ninja",
+      "args": [
+        "-C",
+        "${workspaceFolder}/build"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "dependsOn": [
+        "CMake: Configure"
+      ],
+      "problemMatcher": "$gcc",
+      "detail": "Compiles app_bin using Ninja."
+    }
+  ]
+}
