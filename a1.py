@@ -1,31 +1,31 @@
 def deleteLeadingZeros(digits):
-    idx = 0
-    while idx < len(digits) - 1 and digits[idx] == 0:
-        idx += 1
-    return digits[idx:]
+    i = 0
+    while i < len(digits) - 1 and digits[i] == 0:
+        i += 1
+    return digits[i:]
 
 def add(a, b, B):
     n = max(len(a), len(b))
-    a_padded = [0] * (n - len(a)) + a
-    b_padded = [0] * (n - len(b)) + b
-    res = []
+    a = [0] * (n - len(a)) + a
+    b = [0] * (n - len(b)) + b
+    sum = []
     carry = 0
     for i in range(n - 1, -1, -1):
-        total = a_padded[i] + b_padded[i] + carry
-        res.append(total % B)
+        total = a[i] + b[i] + carry
+        sum.append(total % B)
         carry = total // B
     if carry:
-        res.append(carry)
-    res.reverse()
-    return deleteLeadingZeros(res)
+        sum.append(carry)
+    sum.reverse()
+    return deleteLeadingZeros(sum)
 
 def sub(a, b, B):
     n = len(a)
-    b_padded = [0] * (n - len(b)) + b
+    b = [0] * (n - len(b)) + b
     res = []
     carry = 0
     for i in range(n - 1, -1, -1):
-        diff = a[i] - b_padded[i] - carry
+        diff = a[i] - b[i] - carry
         if diff < 0:
             diff += B
             carry = 1
@@ -75,7 +75,7 @@ def divide(a, b, B):
     b = deleteLeadingZeros(b)
     
     if len(b) == 1 and b[0] == 0:
-        raise ZeroDivisionError("division by zero")
+        raise ZeroDivisionError
         
     if len(a) < len(b) or (len(a) == len(b) and a < b):
         return [0], a
@@ -90,13 +90,13 @@ def divide(a, b, B):
             R = R + [d]
             
         q = 0
-        for candidate in range(B - 1, -1, -1):
-            prod = karatsuba(b, [candidate], B)
+        for i in range(B - 1, -1, -1):
+            prod = karatsuba(b, [i], B)
             
-            prod_clean = deleteLeadingZeros(prod)
-            R_clean = deleteLeadingZeros(R)
-            if len(prod_clean) < len(R_clean) or (len(prod_clean) == len(R_clean) and prod_clean <= R_clean):
-                q = candidate
+            prod = deleteLeadingZeros(prod)
+            R = deleteLeadingZeros(R)
+            if len(prod) < len(R) or (len(prod) == len(R) and prod <= R):
+                q = i
                 break
                 
         Q.append(q)
@@ -107,21 +107,16 @@ def divide(a, b, B):
 
 def main():
     I1_str, I2_str, B_str = input().split()
+
     B = int(B_str)
-    
-    I1= [int(c) for c in I1_str]
+    I1 = [int(c) for c in I1_str]
     I2 = [int(c) for c in I2_str]
     
-    sum_digits = add(I1, I2, B)
-    sum_str = "".join(str(d) for d in sum_digits)
+    sum = "".join(str(i) for i in add(I1, I2, B))
+    prod = "".join(str(i) for i in karatsuba(I1, I2, B))
+    div = "".join(str(d) for d in divide(I1, I2, B))
     
-    prod_digits = karatsuba(I1, I2, B)
-    prod_str = "".join(str(d) for d in prod_digits)
-
-    q_digits, _ = divide(I1, I2, B)
-    q_str = "".join(str(d) for d in q_digits)
-    
-    print(f"{sum_str} {prod_str} {q_str}")
+    print(f"{sum} {prod} {div}")
 
 if __name__ == "__main__":
     main()
